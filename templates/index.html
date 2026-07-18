@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Job Bot Dashboard</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style sheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- SIDEBAR PANEL -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-robot pulse"></i>
+                </div>
+                <h2>JobBot.AI</h2>
+            </div>
+            
+            <div class="sidebar-menu">
+                <form id="bot-config-form">
+                    <div class="form-section-title">Targets & Scrapers</div>
+                    
+                    <div class="form-group">
+                        <label for="greenhouse-input">
+                            <i class="fa-solid fa-leaf text-green"></i> Greenhouse Boards
+                        </label>
+                        <input type="text" id="greenhouse-input" value="phonepe, inmobi" placeholder="company1, company2">
+                        <small>Comma-separated list of companies</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lever-input">
+                            <i class="fa-solid fa-gears text-blue"></i> Lever Boards
+                        </label>
+                        <input type="text" id="lever-input" value="" placeholder="company1, company2">
+                        <small>Comma-separated list of companies</small>
+                    </div>
+
+                    <div class="form-section-title">Filters</div>
+                    
+                    <div class="form-group">
+                        <label for="location-input">
+                            <i class="fa-solid fa-location-dot text-red"></i> Location Filter
+                        </label>
+                        <input type="text" id="location-input" value="Bangalore" placeholder="e.g. Bangalore, Remote">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="threshold-input">
+                            <i class="fa-solid fa-star-half-stroke text-amber"></i> Match Threshold
+                        </label>
+                        <div class="range-container">
+                            <input type="range" id="threshold-input" min="1" max="10" value="7">
+                            <span id="threshold-value">7/10</span>
+                        </div>
+                        <small>LLM score criteria to apply</small>
+                    </div>
+
+                    <div class="form-section-title">Execution Mode</div>
+                    
+                    <div class="toggle-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="dry-run-checkbox" checked>
+                            <span class="slider"></span>
+                            <span class="toggle-label">Dry Run (No Submit)</span>
+                        </label>
+                        <small class="text-warning">Fills forms and takes screenshots, but doesn't hit submit</small>
+                    </div>
+                    
+                    <div class="toggle-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="headless-checkbox">
+                            <span class="slider"></span>
+                            <span class="toggle-label">Headless Mode</span>
+                        </label>
+                        <small>Run browser invisibly in the background</small>
+                    </div>
+                    
+                    <button type="button" id="run-bot-btn" class="btn-primary">
+                        <i class="fa-solid fa-play"></i> <span>Run Application Bot</span>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="status-dot green" id="status-dot"></span>
+                    <span class="status-text" id="status-text">System Idle</span>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- MAIN DASHBOARD CONTENT -->
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-title">
+                    <h1>Applications Monitor</h1>
+                    <p>Real-time automation engine telemetry & logging database</p>
+                </div>
+                <div class="header-actions">
+                    <button id="refresh-data-btn" class="btn-secondary">
+                        <i class="fa-solid fa-arrows-rotate"></i> Refresh
+                    </button>
+                </div>
+            </header>
+            
+            <!-- STATISTICS SECTION -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue-trans">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="stat-total">0</h3>
+                        <p>Total Applications</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green-trans">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="stat-success">0</h3>
+                        <p>Success Submissions</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-amber-trans">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="stat-dry">0</h3>
+                        <p>Dry Runs Logged</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-red-trans">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="stat-fail">0</h3>
+                        <p>Failures/Errors</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- BOTTOM PANEL GRID -->
+            <div class="panels-grid">
+                
+                <!-- APPLICATIONS LOG TABLE -->
+                <section class="panel panel-log">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-database text-indigo"></i> Job Applications Log</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="applications-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Company</th>
+                                    <th>Job Title</th>
+                                    <th>Role ID</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applications-tbody">
+                                <tr>
+                                    <td colspan="6" class="table-empty">Loading applications data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- LIVE TERMINAL CONSOLE -->
+                <section class="panel panel-terminal">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-terminal text-purple"></i> Live Bot Console</h2>
+                        <div class="panel-controls">
+                            <label class="terminal-checkbox">
+                                <input type="checkbox" id="autoscroll-chk" checked> Autoscroll
+                            </label>
+                            <button id="clear-terminal-btn" class="btn-icon" title="Clear Console">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="terminal-window">
+                        <div class="terminal-bar">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="terminal-title">bot-output.log</span>
+                        </div>
+                        <div class="terminal-body" id="terminal-body">
+                            <div class="log-line text-muted">[System] Ready to run. Configure targets on the sidebar and click "Run Application Bot".</div>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+        
+    </div>
+
+    <!-- SCREENSHOT MODAL VIEWER -->
+    <div id="screenshot-modal" class="modal">
+        <span class="modal-close" id="modal-close">&times;</span>
+        <div class="modal-content-container">
+            <img class="modal-content" id="modal-img" alt="Job application screenshot">
+            <div id="modal-caption">Screenshot Viewer</div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
