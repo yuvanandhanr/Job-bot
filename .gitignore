@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Environment configurations containing credentials
+.env
+
+# Project specific databases/logs
+job_applications_log.xlsx
+
+# Dynamic screenshots and execution outputs
+screenshot_*.png
+submit_result_*.png
+
+# Default placeholder files (dummy files created dynamically)
+resume.pdf
+cover_letter.pdf

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Job Application Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 40px;
+        }
+        .container {
+            max-width: 600px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin: 0 auto;
+        }
+        h2 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        input[type="text"], input[type="email"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .radio-group {
+            margin-top: 5px;
+        }
+        .radio-group label {
+            display: inline;
+            font-weight: normal;
+            margin-right: 15px;
+        }
+        button[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        #success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Apply for Software Engineer Role</h2>
+    <form id="application-form" onsubmit="event.preventDefault(); document.getElementById('success-message').style.display='block';">
+        <div class="form-group">
+            <label for="first_name">First Name</label>
+            <input type="text" id="first_name" name="first_name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="last_name">Last Name</label>
+            <input type="text" id="last_name" name="last_name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="resume">Upload Resume (PDF)</label>
+            <input type="file" id="resume" name="resume" required>
+        </div>
+
+        <div class="form-group">
+            <label for="sponsorship">Do you now or in the future require visa sponsorship?</label>
+            <select id="sponsorship" name="sponsorship">
+                <option value="">-- Select Option --</option>
+                <option value="yes">Yes, I require sponsorship</option>
+                <option value="no">No, I do not require sponsorship</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Gender</label>
+            <div class="radio-group">
+                <input type="radio" id="gender_male" name="gender" value="Male">
+                <label for="gender_male">Male</label>
+                <input type="radio" id="gender_female" name="gender" value="Female">
+                <label for="gender_female">Female</label>
+                <input type="radio" id="gender_decline" name="gender" value="Decline">
+                <label for="gender_decline">Decline to Self-Identify</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Security Verification</label>
+            <div class="g-recaptcha" data-sitekey="6Le-wvkSAAAAAPBggY1t5a08IUs53zJn" data-callback="onCaptchaSuccess">
+                <iframe src="https://www.google.com/recaptcha/api2/anchor?k=6Le-wvkSAAAAAPBggY1t5a08IUs53zJn" title="reCAPTCHA"></iframe>
+                <textarea id="g-recaptcha-response" name="g-recaptcha-response" style="width: 250px; height: 40px; display: none;"></textarea>
+            </div>
+        </div>
+
+        <script>
+            function onCaptchaSuccess(token) {
+                document.getElementById('success-message').innerText = "Application Submitted Successfully with CAPTCHA Token: " + token;
+            }
+        </script>
+
+        <button type="submit" id="submit-button">Submit Application</button>
+    </form>
+
+    <div id="success-message">
+        Application Submitted Successfully! (Mock)
+    </div>
+</div>
+
+</body>
+</html>

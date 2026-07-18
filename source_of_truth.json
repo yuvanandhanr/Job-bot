@@ -1,0 +1,132 @@
+{
+  "personal_info": {
+    "first_name": "Yuvanandhan",
+    "last_name": "R",
+    "email": "yuvanandhanr@gmail.com",
+    "phone": "9442352088",
+    "address": {
+      "street": "5/715 Gandhi Street",
+      "city": "Virudhunagar",
+      "state": "Tamilnadu",
+      "zip": "626001",
+      "country": "India"
+    },
+    "links": {
+      "linkedin": "https://linkedin.com/in/janedoe-developer",
+      "github": "https://github.com/janedoe",
+      "portfolio": "https://janedoe.dev"
+    }
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Technology",
+      "major": "Artificial Intelligence and data Science",
+      "university": "Karunya Institute of Technology and Sciences",
+      "gpa": "6.45",
+      "start_date": "2021-07-12",
+      "end_date": "2025-07-12"
+    }
+  ],
+  "experience": [
+    {
+      "company": "dataeko.ai",
+      "title": "Devops Intern",
+      "location": "Hyderabad, Telangana",
+      "start_date": "2026-04-06",
+      "end_date": "Present",
+      "description_bullets": [
+        "Led the migration of a legacy monolithic API to microservices architecture using Python (FastAPI) and Docker, reducing API response times by 40%.",
+        "Designed and implemented real-time data streaming pipelines with Apache Kafka processing 5M+ daily events.",
+        "Collaborated with cross-functional product teams to deliver 15+ new product features, increasing user engagement by 12%."
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Docker",
+        "Apache Kafka",
+        "AWS"
+      ]
+    },
+    {
+      "company": "Innovative Web Labs",
+      "title": "Junior Backend Developer",
+      "location": "Remote",
+      "start_date": "2021-06-01",
+      "end_date": "2022-06-30",
+      "description_bullets": [
+        "Developed and optimized relational database schemas and queries in PostgreSQL, improving query performance by 25%.",
+        "Built responsive RESTful APIs using Python (Flask) and integrated third-party payment gateways like Stripe.",
+        "Maintained 95% test coverage using PyTest and implemented automated CI/CD pipelines via GitHub Actions."
+      ],
+      "technologies": [
+        "Python",
+        "Flask",
+        "PostgreSQL",
+        "Stripe",
+        "GitHub Actions"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Distributed Scraping Platform",
+      "role": "Lead Architect",
+      "description_bullets": [
+        "Created a distributed web scraping cluster using Playwright and Celery to fetch and parse real-time market data across 50+ websites daily.",
+        "Implemented intelligent IP rotation and fingerprint evasion mechanisms to achieve a 99.8% success rate."
+      ],
+      "technologies": [
+        "Python",
+        "Playwright",
+        "Celery",
+        "Redis",
+        "Docker"
+      ],
+      "link": "https://github.com/janedoe/distributed-scraper"
+    }
+  ],
+  "skills": {
+    "languages": [
+      "Python",
+      "JavaScript",
+      "SQL",
+      "HTML5",
+      "CSS3"
+    ],
+    "frameworks": [
+      "FastAPI",
+      "Flask",
+      "Django",
+      "Node.js",
+      "React"
+    ],
+    "databases": [
+      "PostgreSQL",
+      "Redis",
+      "MongoDB",
+      "SQLite"
+    ],
+    "tools": [
+      "Docker",
+      "Kubernetes",
+      "AWS",
+      "Git",
+      "Playwright",
+      "Celery",
+      "Linux"
+    ]
+  },
+  "common_disclosures": {
+    "work_authorization": {
+      "authorized_in_us": "yes",
+      "sponsorship_required": "no"
+    },
+    "self_identification": {
+      "gender": "Female",
+      "race": "Decline to Self-Identify",
+      "veteran_status": "I am not a protected veteran",
+      "disability_status": "No, I don't have a disability"
+    },
+    "desired_salary": "135,000 USD per year"
+  }
+}
